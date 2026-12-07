@@ -1,8 +1,8 @@
 classdef ElectricalComponent
     properties
         Name string
-        PowerDemandProfile struct
-        Active boolean
+        PowerDemandProfile PowerDemandProfile
+        Active logical
     end
 
     methods
