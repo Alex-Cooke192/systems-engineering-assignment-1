@@ -104,7 +104,9 @@ else
     pr03Compliant = true;
 end
 
-% Print compliance results as a table
+% ---------------------------------------------------------
+% Print compliance results for PR-01, PR-02, and PR-03
+% ---------------------------------------------------------
 disp('Compliance Results:');
 
 expectedResults = [200; 100; 80];
@@ -118,7 +120,7 @@ simulatedResults = [
 lowEnergyThresholds = [battery1.MinimumReserve; battery2.MinimumReserve; battery3.MinimumReserve];
 
 complianceResults = table( ...
-    {'PR-01'; 'PR-02'; 'PR-03'}, ...
+    ['PR-01'; 'PR-02'; 'PR-03';], ...
     expectedResults, ...
     simulatedResults, ...
     lowEnergyThresholds, ...
@@ -127,6 +129,40 @@ complianceResults = table( ...
     'SimulatedResult_Wh', 'Low_Energy_Threshold_Wh', 'Compliant'});
 
 disp(complianceResults);   
+
+% --------------------------------------------------------
+% Print model results for PR-04 and PR-05
+% --------------------------------------------------------
+
+testResults = runtests('PowerManagementSystemBoundaryTests.m');
+
+pr04Compliant = testResults(2).Passed;
+pr05Compliant = testResults(3).Passed;
+
+if pr04Compliant
+    pr04Result = 'PASS';
+else
+    pr04Result = 'FAIL';
+end
+
+if pr05Compliant
+    pr05Result = 'PASS';
+else
+    pr05Result = 'FAIL';
+end
+
+requirementDescriptions = [
+    "PR-04: Indicate a low-energy warning at or below 120 Wh.";
+    "PR-05: Represent remaining energy within physically meaningful limits; never report negative available energy.";
+];
+
+modelResults = table( ...
+    ['PR-04'; 'PR-05'], ...
+    requirementDescriptions, ...
+    [pr04Result; pr05Result], ... % This is the results of the boundary tests for PR-04 and PR-05 
+    'VariableNames', {'Requirement', 'Description', 'ModelResults'});
+
+disp(modelResults);
 
 % Produce graphs for each scenario
 figure;
