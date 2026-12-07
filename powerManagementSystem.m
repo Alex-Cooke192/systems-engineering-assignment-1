@@ -25,7 +25,7 @@ classdef PowerManagementSystem < handle
 
             if remainingEnergy < 0
                 valid = false;
-            elseif remainingEnergy > obj.battery.totalEnergy
+            elseif remainingEnergy > obj.battery.Capacity
                 valid = false;
             else
                 valid = true;
@@ -121,7 +121,7 @@ classdef PowerManagementSystem < handle
             % Calculate the remaining energy in the battery at the current time
             totalEnergyConsumption = obj.calculateEnergyConsumption(currentTime);
 
-            remainingEnergy = obj.battery.totalEnergy - totalEnergyConsumption;
+            remainingEnergy = obj.battery.Capacity - totalEnergyConsumption;
 
             % PR-05: Ensure remaining energy is not negative
             remainingEnergy = max(0, remainingEnergy);
