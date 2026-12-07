@@ -1,7 +1,7 @@
 classdef PowerDemandProfile
     properties
-        startTimes array % This must start with 0 and be in ascending order
-        PowerLines array % This must correspond to the startTimes (these could be values or algebraic expressions)
+        startTimes (1,:) double % This must start with 0 and be in ascending order
+        PowerLines (1,:) symbolic % This must correspond to the startTimes (these could be values or algebraic expressions)
     end
 
     methods

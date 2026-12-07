@@ -6,7 +6,7 @@ classdef Battery
     end
 
     methods
-        function obj = Battery(ratedEnergy, initialEnergy, minimumReserve)
+        function obj = Battery(capacity, initialEnergy, minimumReserve)
             obj.Capacity = capacity;
             obj.RemainingEnergy = initialEnergy;
             obj.MinimumReserve = minimumReserve;

@@ -106,9 +106,7 @@ end
 
 % Print compliance results as a table
 disp('Compliance Results:');
-complianceResults = table({'PR-01'; 'PR-02'; 'PR-03'}, 
-                          [pr01Compliant; pr02Compliant; pr03Compliant], 
-                          'VariableNames', {'Requirement', 'Compliant'});
+complianceResults = table({'PR-01'; 'PR-02'; 'PR-03'}, [pr01Compliant; pr02Compliant; pr03Compliant], 'VariableNames', {'Requirement', 'Compliant'});
 disp(complianceResults);    
 
 % Produce graphs for each scenario

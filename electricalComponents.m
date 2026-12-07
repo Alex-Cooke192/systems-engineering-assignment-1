@@ -1,4 +1,4 @@
-classdef electricalComponent
+classdef ElectricalComponent
     properties
         Name string
         PowerDemandProfile struct
