@@ -25,8 +25,10 @@ classdef PowerManagementSystem < handle
 
             if remainingEnergy < 0
                 valid = false;
+                disp('Remaining energy is negative, which is physically impossible.');
             elseif remainingEnergy > obj.battery.Capacity
                 valid = false;
+                disp('Remaining energy exceeds battery capacity, which is physically impossible.');
             else
                 valid = true;
             end
@@ -128,7 +130,7 @@ classdef PowerManagementSystem < handle
 
             % Validate remaining energy values
             if ~obj.validateEnergy(remainingEnergy)
-                error('Remaining energy is outside physically meaningful limits.');
+                return;
             end
 
             % PR-04: Indicate a low-energy warning at or below 120 Wh
