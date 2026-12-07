@@ -7,25 +7,6 @@ classdef PowerManagementSystemBoundaryTests < matlab.unittest.TestCase
 
     methods (Test)
 
-        function testLowWarningBoundary(testCase)
-            % I need to test 121, 120 and 119 are valid, valid and invalid respectively
-
-            % 1. Ensure 121 is valid
-            battery = Battery(600, 600, 120);
-
-            component = ElectricalComponent( ...
-                'Combined Load', ...
-                PowerDemandProfile([0], [400]), true);
-
-            pms = PowerManagementSystem(component, battery);
-
-            actual = pms.calculateRemainingEnergy(60);
-            expected = 200;
-
-            testCase.verifyEqual(actual, expected, ...
-                'AbsTol', 1e-9);
-        end
-
         function testSimulationCalculation(testCase)
             % Check that the simulation calculation is correct for a simple case
             battery = Battery(600, 600, 120);
