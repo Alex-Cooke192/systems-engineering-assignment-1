@@ -8,7 +8,7 @@
 disp('Scenario 1: Normal operation');
 
 % Initialise battery
-battery = Battery(600, 600, 120); % 600 Wh capacity, 600 Wh initial energy, 120 Wh minimum reserve
+battery1 = Battery(600, 600, 120); % 600 Wh capacity, 600 Wh initial energy, 120 Wh minimum reserve
 
 % Initialize components
 disp('Initializing components...');
@@ -21,14 +21,14 @@ lightingSubsystem = ElectricalComponent('Lighting Subsystem', PowerDemandProfile
 components = [navigationSubsystem, communicationSubsystem, systemMonitoringSubsystem, lightingSubsystem];
 
 % Initialize Power Management System
-pms1 = PowerManagementSystem(components, battery);
+pms1 = PowerManagementSystem(components, battery1);
 
 % Calculate total energy remaining in the battery at the end of the simulation (60 minutes)
 totalEnergyRemaining = pms1.calculateRemainingEnergy(60);
 disp(['Total Energy Remaining in Battery at t = 60 minutes: ', num2str(totalEnergyRemaining), ' Wh']);
 
 % Verify compliance against PR-01
-if totalEnergyRemaining < battery.MinimumReserve
+if totalEnergyRemaining < battery1.MinimumReserve
     % set a flag 
     pr01Compliant = false;
 else
@@ -42,7 +42,7 @@ end
 disp('Scenario 2: Variable demand');
 
 % Initialise battery
-battery = Battery(600, 600, 120); % 600 Wh capacity, 600 Wh initial energy, 120 Wh minimum reserve
+battery2 = Battery(600, 600, 120); % 600 Wh capacity, 600 Wh initial energy, 120 Wh minimum reserve
 
 % Initialize components
 disp('Initializing components...');
@@ -56,14 +56,14 @@ additionalEquipmentLoad = ElectricalComponent('Additional Equipment Load', Power
 components = [navigationSubsystem, communicationSubsystem, systemMonitoringSubsystem, lightingSubsystem, additionalEquipmentLoad];
 
 % Initialize Power Management System
-pms2 = PowerManagementSystem(components, battery);
+pms2 = PowerManagementSystem(components, battery2);
 
 % Calculate total energy remaining in the battery at the end of the simulation (60 minutes)
 totalEnergyRemaining = pms2.calculateRemainingEnergy(60);
 disp(['Total Energy Remaining in Battery at t = 60 minutes: ', num2str(totalEnergyRemaining), ' Wh']);
 
 % Verify compliance against PR-02
-if totalEnergyRemaining < battery.MinimumReserve
+if totalEnergyRemaining < battery2.MinimumReserve
     % set a flag 
     pr02Compliant = false;
 else
@@ -77,7 +77,7 @@ end
 disp('Scenario 3: Degraded battery');
 
 % Initialise battery
-battery = Battery(480, 480, 120); % 600 Wh capacity, 480 Wh initial energy, 120 Wh minimum reserve
+battery3 = Battery(480, 480, 120); % 600 Wh capacity, 480 Wh initial energy, 120 Wh minimum reserve
 
 % Initialize components
 disp('Initializing components...');
@@ -90,14 +90,14 @@ lightingSubsystem = ElectricalComponent('Lighting Subsystem', PowerDemandProfile
 components = [navigationSubsystem, communicationSubsystem, systemMonitoringSubsystem, lightingSubsystem];
 
 % Initialize Power Management System
-pms3 = PowerManagementSystem(components, battery);
+pms3 = PowerManagementSystem(components, battery3);
 
 % Calculate total energy remaining in the battery at the end of the simulation (60 minutes)
 totalEnergyRemaining = pms3.calculateRemainingEnergy(60);
 disp(['Total Energy Remaining in Battery at t = 60 minutes: ', num2str(totalEnergyRemaining), ' Wh']);
 
 % Verify compliance against PR-03
-if totalEnergyRemaining < battery.MinimumReserve
+if totalEnergyRemaining < battery3.MinimumReserve
     % set a flag 
     pr03Compliant = false;
 else
@@ -115,13 +115,16 @@ simulatedResults = [
     pms3.calculateRemainingEnergy(60)
 ];
 
+lowEnergyThresholds = [battery1.MinimumReserve; battery2.MinimumReserve; battery3.MinimumReserve];
+
 complianceResults = table( ...
     {'PR-01'; 'PR-02'; 'PR-03'}, ...
     expectedResults, ...
     simulatedResults, ...
+    lowEnergyThresholds, ...
     [pr01Compliant; pr02Compliant; pr03Compliant], ...
     'VariableNames', {'Requirement', 'ExpectedResult_Wh', ...
-    'SimulatedResult_Wh', 'Compliant'});
+    'SimulatedResult_Wh', 'Low_Energy_Threshold_Wh', 'Compliant'});
 
 disp(complianceResults);   
 
