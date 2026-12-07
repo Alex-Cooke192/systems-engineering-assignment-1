@@ -125,9 +125,6 @@ classdef PowerManagementSystem < handle
 
             remainingEnergy = obj.battery.Capacity - totalEnergyConsumption;
 
-            % PR-05: Ensure remaining energy is not negative
-            remainingEnergy = max(0, remainingEnergy);
-
             % Validate remaining energy values
             if ~obj.validateEnergy(remainingEnergy)
                 return;

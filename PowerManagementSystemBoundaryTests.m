@@ -1,5 +1,7 @@
-% I want a number of functions in here to complete boundary tests on the
-% model 
+% I want a number of functions in here to complete boundary tests on the PowerManagementSystem class
+% This is primarily testing 2 boundaries
+% 1. Low energy warning boundary at 120 Wh
+% 2. Remaining energy boundary at 0 Wh
 
 classdef PowerManagementSystemBoundaryTests < matlab.unittest.TestCase
 
@@ -147,8 +149,10 @@ classdef PowerManagementSystemBoundaryTests < matlab.unittest.TestCase
 
             pms = PowerManagementSystem(component, battery);
 
-            actual = pms.calculateRemainingEnergy(60);
-            expected = -1;
+            output = evalc('pms.calculateRemainingEnergy(60)');
+
+            testCase.verifyTrue(contains(output, ...
+                'Remaining energy is negative, which is physically impossible.'));
 
             testCase.verifyEqual(actual, expected, ...
                 'AbsTol', 0.25);
