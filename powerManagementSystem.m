@@ -12,6 +12,8 @@ classdef PowerManagementSystem < handle
     properties
         components % Array of power-consuming components
         battery Battery % Battery object
+        energyWarning logical % Flag for low energy warning, for testing
+        validEnergy logical % Flag for invalid energy values, used for testing
     end
 
     methods
@@ -25,30 +27,38 @@ classdef PowerManagementSystem < handle
 
             if remainingEnergy < 0
                 valid = false;
+                obj.validEnergy = false
                 disp('Remaining energy is negative, which is physically impossible.');
             elseif remainingEnergy > obj.battery.Capacity
                 valid = false;
+                obj.validEnergy = false
                 disp('Remaining energy exceeds battery capacity, which is physically impossible.');
             else
+                obj.validEnergy = true
                 valid = true;
             end
         end
 
-        function totalPowerDemand = calculateTotalPowerDemand(obj, currentTime)
-            % Calculate the total power demand from all components at the current time
+        function totalPowerDemand = calculateTotalPowerDemand( ...
+                                        obj, ...
+                                        currentTime)
+            % Calculate the total power demand from all components 
+            % at the current time
             syms t
             totalPowerDemand = 0;
 
             for i = 1:length(obj.components)
                 component = obj.components(i);
 
-                % Find the index of the transition time that is less than or equal to the current time
+                % Find the index of the transition time that is 
+                % less than or equal to the current time
                 transitionIndex = find( ...
                     component.PowerDemandProfile.startTimes <= currentTime, ...
                     1, 'last');
 
                 if ~isempty(transitionIndex)
-                    powerLine = component.PowerDemandProfile.PowerLines(transitionIndex);
+                    powerLine = component.PowerDemandProfile.PowerLines( ...
+                        transitionIndex);
 
                     totalPowerDemand = totalPowerDemand + ...
                         double(subs(powerLine, t, currentTime));
@@ -108,7 +118,8 @@ classdef PowerManagementSystem < handle
                     if endTime > startTime
                         energyConsumptionLine = energyConsumptionCurves{i}(j);
 
-                        % Calculate definite integrals for each segment of the energy consumption profile
+                        % Calculate definite integrals for each segment 
+                        % of the energy consumption profile
                         segmentConsumption = ...
                             double(subs(energyConsumptionLine, t, endTime)) ...
                             - double(subs(energyConsumptionLine, t, startTime));
@@ -133,6 +144,9 @@ classdef PowerManagementSystem < handle
             % PR-04: Indicate a low-energy warning at or below 120 Wh
             if remainingEnergy <= 120
                 warning('Low-energy warning: Remaining energy is at or below 120 Wh.');
+                obj.energyWarning = true
+            else
+                obj.energyWarning = false
             end
         end
     end
